@@ -1,0 +1,36 @@
+export const text = {
+  en: {
+    toggle: 'हिंदी',
+    title: "Your field's best friend",
+    subtitle: 'Weather, soil advice and plant help in one place.',
+    button: 'Check my soil',
+    soon: 'Coming soon',
+    pages: {
+      weather: ['Weather', 'Forecast, alerts and irrigation advice.'],
+      soil: ['Soil Advisor', 'Get a crop suggestion from soil values.'],
+      identify: ['Identifier', 'Upload a photo and get treatment tips.'],
+      harvest: ['Harvest Predictor', 'Estimate your harvest window.'],
+      library: ['Crop Library', 'Growing info for each crop.'],
+      calendar: ['Crop Calendar', 'What to sow and harvest each month.'],
+      market: ['Market Prices', 'Rates by crop and region.'],
+      profit: ['Profit Calculator', 'Compare costs and earnings.'],
+    },
+  },
+  hi: {
+    toggle: 'English',
+    title: 'आपके खेत का सच्चा साथी',
+    subtitle: 'मौसम, मिट्टी की सलाह और पौधों की मदद, एक ही जगह।',
+    button: 'मेरी मिट्टी जाँचें',
+    soon: 'जल्द आ रहा है',
+    pages: {
+      weather: ['मौसम', 'पूर्वानुमान, चेतावनी और सिंचाई सलाह।'],
+      soil: ['मिट्टी सलाह', 'मिट्टी के आँकड़ों से फसल का सुझाव पाएँ।'],
+      identify: ['पहचान', 'फोटो डालें और उपचार के उपाय पाएँ।'],
+      harvest: ['कटाई अनुमान', 'कटाई का समय जानें।'],
+      library: ['फसल संग्रह', 'हर फसल को उगाने की जानकारी।'],
+      calendar: ['फसल कैलेंडर', 'किस महीने क्या बोएँ और काटें।'],
+      market: ['बाज़ार भाव', 'फसल और क्षेत्र के अनुसार दाम।'],
+      profit: ['मुनाफ़ा कैलकुलेटर', 'लागत और कमाई की तुलना करें।'],
+    },
+  },
+}

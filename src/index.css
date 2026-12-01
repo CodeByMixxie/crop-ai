@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Work+Sans:wght@400;600&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Lovonia';
+  src: url('/fonts/Lovonia.otf');
+}
+
+@theme {
+  --color-walnut: #533F2D;
+  --color-oat: #FFF8E6;
+  --color-moss: #676338;
+  --color-soil: #362A22;
+  --font-display: 'Lovonia', 'Playfair Display', serif;
+  --font-sans: 'Work Sans', sans-serif;
+}
+
+body { @apply bg-oat text-soil font-sans; }
+h1, h2 { @apply font-display italic; }
