@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { BrowserRouter, Routes, Route, NavLink, Link } from 'react-router-dom'
 import { text } from './translations'
 import Weather from './pages/Weather'
+import Soil from './pages/Soil'
 
 function Navbar({ t, onToggle }) {
   return (
@@ -56,7 +57,7 @@ export default function App() {
         <Route path="/" element={<Home t={t} />} />
         {Object.entries(t.pages).map(([key, [name]]) => (
           <Route key={key} path={`/${key}`} 
-          element={key === 'weather' ? <Weather /> : <Placeholder title={name} note={t.soon} />} />
+          element={key === 'weather' ? <Weather /> : key === 'soil' ? <Soil /> : <Placeholder title={name} note={t.soon} />} />
         ))}
       </Routes>
     </BrowserRouter>
