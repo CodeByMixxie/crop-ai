@@ -4,6 +4,8 @@ import { text } from './translations'
 import Weather from './pages/Weather'
 import Soil from './pages/Soil'
 import Identify from './pages/Identify'
+import Library from './pages/Library'
+import Calendar from './pages/Calendar'
 
 function Navbar({ t, onToggle }) {
   return (
@@ -47,7 +49,13 @@ function Placeholder({ title, note }) {
   return <main className="px-6 py-12 text-center"><h1 className="text-4xl">{title}</h1><p>{note}</p></main>
 }
 
-const pageComponents = { weather: <Weather />, soil: <Soil />, identify: <Identify /> }
+const pageComponents = {
+  weather: <Weather />,
+  soil: <Soil />,
+  identify: <Identify />,
+  library: <Library />,
+  calendar: <Calendar />,
+}
 export default function App() {
   const [lang, setLang] = useState('en')
   const t = text[lang]
