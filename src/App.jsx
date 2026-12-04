@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, NavLink, Link } from 'react-router-dom'
 import { text } from './translations'
 import Weather from './pages/Weather'
 import Soil from './pages/Soil'
+import Identify from './pages/Identify'
 
 function Navbar({ t, onToggle }) {
   return (
@@ -46,6 +47,7 @@ function Placeholder({ title, note }) {
   return <main className="px-6 py-12 text-center"><h1 className="text-4xl">{title}</h1><p>{note}</p></main>
 }
 
+const pageComponents = { weather: <Weather />, soil: <Soil />, identify: <Identify /> }
 export default function App() {
   const [lang, setLang] = useState('en')
   const t = text[lang]
@@ -56,8 +58,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home t={t} />} />
         {Object.entries(t.pages).map(([key, [name]]) => (
-          <Route key={key} path={`/${key}`} 
-          element={key === 'weather' ? <Weather /> : key === 'soil' ? <Soil /> : <Placeholder title={name} note={t.soon} />} />
+          <Route key={key} path={`/${key}`} element={pageComponents[key] || <Placeholder title={name} note={t.soon} />} />
         ))}
       </Routes>
     </BrowserRouter>
