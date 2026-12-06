@@ -8,6 +8,8 @@ import Library from './pages/Library'
 import Calendar from './pages/Calendar'
 import Harvest from './pages/Harvest'
 import Profit from './pages/Profit'
+import Market from './pages/Market'
+import HarvestCheck from './pages/HarvestCheck'
 
 function Navbar({ t, onToggle }) {
   return (
@@ -59,6 +61,8 @@ function Placeholder({ title, note }) {
     calendar: <Calendar />,
     harvest: <Harvest />,
     profit: <Profit />,
+    market: <Market />,
+    check: <HarvestCheck />,
   }
 export default function App() {
   const [lang, setLang] = useState('en')

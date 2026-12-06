@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Reminders from './Reminders'
 import { crops, MONTHS } from '../data/crops'
 
 export default function Calendar() {
@@ -27,6 +28,8 @@ export default function Calendar() {
           <p>{toHarvest.length ? toHarvest.map(c => c.name).join(', ') : 'Nothing typical this month.'}</p>
         </section>
       </div>
+
+      <Reminders />
 
       <div className="overflow-x-auto rounded-3xl border-2 border-walnut">
         <table className="w-full min-w-[720px] text-center">

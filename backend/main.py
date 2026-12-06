@@ -1,5 +1,9 @@
 import io
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 import joblib
 import pandas as pd
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -8,6 +12,9 @@ from PIL import Image
 from pydantic import BaseModel
 from transformers import pipeline
 
+import harvest_ai
+import prices
+
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
@@ -15,6 +22,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(harvest_ai.router)
+app.include_router(prices.router)
 
 soil_model = joblib.load("model.pkl")
 disease_pipe = pipeline(
