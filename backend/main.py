@@ -1,4 +1,5 @@
 import io
+import os
 
 from dotenv import load_dotenv
 
@@ -10,15 +11,15 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
 from pydantic import BaseModel
-from transformers import pipeline
 
+import disease_ai
 import harvest_ai
 import prices
 
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",")],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -27,11 +28,17 @@ app.include_router(harvest_ai.router)
 app.include_router(prices.router)
 
 soil_model = joblib.load("model.pkl")
-disease_pipe = pipeline(
-    "image-classification",
-    model="linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification",
-    image_processor="google/mobilenet_v2_1.0_224",
-)
+# Locally the plant-disease model runs on your computer. On a small free host,
+# set USE_LOCAL_DISEASE_MODEL=0 and Gemini does the job instead.
+disease_pipe = None
+if os.getenv("USE_LOCAL_DISEASE_MODEL", "1") == "1":
+    from transformers import pipeline
+
+    disease_pipe = pipeline(
+        "image-classification",
+        model="linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification",
+        image_processor="google/mobilenet_v2_1.0_224",
+    )
 
 class Soil(BaseModel):
     N: float
@@ -137,6 +144,8 @@ async def identify_disease(file: UploadFile = File(...)):
         img = Image.open(io.BytesIO(data)).convert("RGB")
     except Exception:
         raise HTTPException(status_code=400, detail="That file is not a valid image.")
+    if disease_pipe is None:
+        return await disease_ai.identify(img)
     preds = disease_pipe(img, top_k=3)
     return {
         "results": [{"label": clean(p["label"]), "confidence": round(p["score"] * 100, 1)} for p in preds],

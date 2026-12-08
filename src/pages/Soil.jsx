@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API } from '../api'
 
 const fields = [
   ['N', 'Nitrogen (N)'], ['P', 'Phosphorus (P)'], ['K', 'Potassium (K)'],
@@ -17,7 +18,7 @@ export default function Soil() {
     setResults(null)
     try {
       const body = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, Number(v)]))
-      const res = await fetch('http://127.0.0.1:8000/recommend', {
+      const res = await fetch(`${API}/recommend`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
